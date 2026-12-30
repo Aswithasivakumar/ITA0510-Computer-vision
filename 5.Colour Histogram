@@ -1,0 +1,42 @@
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Define a function to analyze histogram
+def analyze_histogram(img):
+
+    # Define colors and channel names
+    colors = ('b', 'g', 'r')
+    channels = ('Blue', 'Green', 'Red')
+
+    # Calculate histogram for each color channel
+    for i, color in enumerate(colors):
+
+        hist = cv2.calcHist([img], [i], None, [256], [0, 256])
+
+        # Plot histogram
+        plt.plot(hist, color=color, label=channels[i])
+
+    # Set histogram details
+    plt.title("Color Histogram")
+    plt.xlabel("Pixel Intensity")
+    plt.ylabel("Number of Pixels")
+    plt.legend()
+    plt.show()
+
+
+# Read the input image
+img = cv2.imread("image.jpg")
+
+# Check whether image is loaded
+if img is None:
+    print("Image not found! Check image path.")
+else:
+    # Display original image
+    cv2.imshow("Original Image", img)
+
+    # Analyze color histogram
+    analyze_histogram(img)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
